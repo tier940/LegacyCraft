@@ -1,33 +1,51 @@
-name: Renovate (manual)
-
-# Run Renovate on demand, e.g. to check for mod updates right now instead
-# of waiting for the weekend schedule in renovate.json.
+# Renovate: on-demand runs and mod-name annotations on update PRs.
 #
-# Notes:
-# - The Mend-hosted Renovate app keeps running on its own schedule; this
-#   workflow uses a separate branch prefix ("renovate-manual/") so its PRs
-#   never clash with the app's PRs.
-# - Repository config (renovate.json) normally takes precedence over
-#   environment config, but `force` values are applied last, which lets
-#   this workflow bypass the weekend `schedule` for on-demand runs.
-# - `workflow_dispatch` only works once this file is on the default branch.
+# Job 1 "renovate" (workflow_dispatch only):
+#   Runs Renovate on demand, e.g. to check for mod updates right now
+#   instead of waiting for the weekend schedule in renovate.json.
+#   - The Mend-hosted Renovate app keeps running on its own schedule; this
+#     job uses a separate branch prefix ("renovate-manual/") so its PRs
+#     never clash with the app's PRs.
+#   - Repository config (renovate.json) normally takes precedence over
+#     environment config, but `force` values are applied last, which lets
+#     this job bypass the weekend `schedule` for on-demand runs.
+#   - `workflow_dispatch` only works once this file is on the default branch.
+#
+# Job 2 "annotate" (pull_request only):
+#   manifest.json (the CurseForge modpack format) stores only numeric
+#   projectIDs, so Renovate's PR tables can only show IDs. This job
+#   resolves the projectIDs of each PR to human-readable mod names and
+#   posts (or refreshes) a comment with the mapping.
+#   Name sources, in order of preference:
+#     1. modlist.html (committed in this repo): slug -> display name.
+#        The PR body contains the slug because the custom datasource in
+#        renovate.json renders each depName as a link to the mod page.
+#     2. api.curse.tools (network fallback for anything else).
+#   Only reacts to Renovate branches (renovate/... from the Mend-hosted
+#   app and renovate-manual/... from the manual job above).
 
 on:
   workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize]
 
 permissions:
-  contents: write
+  contents: read
   pull-requests: write
-  issues: write
 
 concurrency:
-  group: renovate-manual
+  group: renovate-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
   renovate:
     name: Check for updates now
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     steps:
       - name: Run Renovate
         env:
@@ -45,3 +63,91 @@ jobs:
             -e RENOVATE_CONFIG \
             renovate/renovate:45 \
             ${{ github.repository }}
+
+  annotate:
+    name: Post mod name table
+    if: >-
+      github.event_name == 'pull_request' &&
+      (startsWith(github.event.pull_request.head.ref, 'renovate/') ||
+       startsWith(github.event.pull_request.head.ref, 'renovate-manual/'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Resolve mod names and comment on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+
+          # 1. Collect (projectID, slug) pairs from the PR body.
+          # With the sourceUrl datasource output, depNames render as:
+          # [232838](https://www.curseforge.com/minecraft/mc-mods/logistics-pipes)
+          # The "/files" links (changelog URLs) must be excluded - only
+          # depName links carry the mod slug directly.
+          pairs=$(printf '%s' "$PR_BODY" \
+            | grep -oE '\[[0-9]{2,9}\]\(https://www\.curseforge\.com/minecraft/mc-mods/[a-z0-9/-]+' \
+            | grep -v '/files' \
+            | sed -E 's/^\[([0-9]+)\].*mc-mods\/([a-z0-9-]+)$/\1 \2/' \
+            | sort -u || true)
+
+          # Fallback: PRs created before the sourceUrl change render plain
+          # IDs in the table (| 232838 | major | ...). Names are then
+          # resolved purely via the API.
+          if [ -z "$pairs" ]; then
+            pairs=$(printf '%s' "$PR_BODY" \
+              | sed -nE 's/^[[:space:]]*\|[[:space:]]*([0-9]{2,9})[[:space:]]*\|.*/\1/p' \
+              | sort -u || true)
+          fi
+
+          # 2. Build slug -> display-name lookup from modlist.html.
+          name_for() {
+            local slug=$1
+            sed -nE "s|.*mc-mods/$slug\">([^<]+)</a>.*|\1|p" modlist.html | head -n1
+          }
+
+          # 3. Build the table; resolve names via modlist.html when the
+          # slug is known, otherwise via the API.
+          marker='<!-- renovate-mod-names -->'
+          header='| projectID | Mod | CurseForge |\n| --- | --- | --- |'
+          table=$header
+          while read -r id slug; do
+            [ -n "${id:-}" ] || continue
+            name=$(name_for "$slug")
+            if [ -z "$name" ] || [ -z "$slug" ]; then
+              json=$(curl -fsSL --retry 3 "https://api.curse.tools/v1/mods/$id" \
+                -H 'User-Agent: LegacyCraft-mod-names/1.0' || echo '{}')
+              name=$(printf '%s' "$json" | jq -r '.data.name // "unknown"')
+              api_slug=$(printf '%s' "$json" | jq -r '.data.slug // empty')
+              [ -n "$api_slug" ] && slug=$api_slug
+            fi
+            if [ -n "$slug" ]; then
+              table="$table\n| $id | $name | https://www.curseforge.com/minecraft/mc-mods/$slug |"
+            else
+              table="$table\n| $id | $name | - |"
+            fi
+          done <<< "$pairs"
+
+          # 4. Nothing to do if the PR body had no dependency IDs at all.
+          if [ "$table" = "$header" ]; then
+            echo "No mod IDs found in PR body; nothing to do."
+            exit 0
+          fi
+
+          body="$marker\n$table"
+
+          # 5. Upsert: refresh the marker comment if we already posted one.
+          existing=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" \
+            --jq "[.[] | select(.body | startswith(\"$marker\")) | .id] | first // empty")
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$existing" \
+              -f body="$(printf '%b' "$body")"
+            echo "Updated comment $existing on PR #$PR_NUMBER"
+          else
+            gh pr comment "$PR_NUMBER" --repo "$REPO" \
+              --body "$(printf '%b' "$body")"
+            echo "Posted mod name table on PR #$PR_NUMBER"
+          fi
