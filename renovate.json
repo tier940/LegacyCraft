@@ -27,7 +27,7 @@
       "defaultRegistryUrlTemplate": "https://api.curse.tools/v1/mods/{{packageName}}",
       "format": "json",
       "transformTemplates": [
-        "{\"releases\": [$map($filter(data.latestFilesIndexes, function($f) { $string($f.gameVersion) = \"1.12.2\" }), function($f) { {\"version\": $string($f.fileId), \"changelogUrl\": \"https://www.curseforge.com/minecraft/mc-mods/\" & data.slug & \"/files/\" & $string($f.fileId)} })]}"
+        "{\"releases\": [$map($filter(data.latestFilesIndexes, function($f) { $string($f.gameVersion) = \"1.12.2\" }), function($f) { {\"version\": $string($f.fileId), \"sourceUrl\": \"https://www.curseforge.com/minecraft/mc-mods/\" & data.slug, \"changelogUrl\": \"https://www.curseforge.com/minecraft/mc-mods/\" & data.slug & \"/files/\" & $string($f.fileId)} })]}"
       ]
     }
   },
