@@ -35,11 +35,13 @@ jobs:
           RENOVATE_CONFIG: >-
             {"force":{"schedule":["at any time"],"branchPrefix":"renovate-manual/"}}
         run: |
+          # Pin the Renovate major version (https://hub.docker.com/r/renovate/renovate/tags);
+          # the old `slim` tag is frozen at v37, which rejects current config options.
           docker run --rm \
             -e LOG_LEVEL=info \
             -e RENOVATE_TOKEN \
             -e RENOVATE_PLATFORM=github \
             -e RENOVATE_AUTODISCOVER=false \
             -e RENOVATE_CONFIG \
-            renovate/renovate:slim \
+            renovate/renovate:45 \
             ${{ github.repository }}
