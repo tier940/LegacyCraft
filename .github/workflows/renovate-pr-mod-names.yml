@@ -58,29 +58,46 @@ jobs:
             | sed -E 's/^\[([0-9]+)\].*mc-mods\/([a-z0-9-]+)$/\1 \2/' \
             | sort -u || true)
 
+          # Fallback: PRs created before the sourceUrl change render plain
+          # IDs in the table (| 232838 | major | ...). Names are then
+          # resolved purely via the API.
+          if [ -z "$pairs" ]; then
+            pairs=$(printf '%s' "$PR_BODY" \
+              | sed -nE 's/^[[:space:]]*\|[[:space:]]*([0-9]{2,9})[[:space:]]*\|.*/\1/p' \
+              | sort -u || true)
+          fi
+
           # 2. Build slug -> display-name lookup from modlist.html.
           name_for() {
             local slug=$1
             sed -nE "s|.*mc-mods/$slug\">([^<]+)</a>.*|\1|p" modlist.html | head -n1
           }
 
-          # 3. Build the table; fall back to the API when a mod is unknown.
+          # 3. Build the table; resolve names via modlist.html when the
+          # slug is known, otherwise via the API.
           marker='<!-- renovate-mod-names -->'
-          table='| projectID | Mod | CurseForge |\n| --- | --- | --- |'
+          header='| projectID | Mod | CurseForge |\n| --- | --- | --- |'
+          table=$header
           while read -r id slug; do
             [ -n "${id:-}" ] || continue
             name=$(name_for "$slug")
-            if [ -z "$name" ]; then
+            if [ -z "$name" ] || [ -z "$slug" ]; then
               json=$(curl -fsSL --retry 3 "https://api.curse.tools/v1/mods/$id" \
                 -H 'User-Agent: LegacyCraft-mod-names/1.0' || echo '{}')
               name=$(printf '%s' "$json" | jq -r '.data.name // "unknown"')
+              api_slug=$(printf '%s' "$json" | jq -r '.data.slug // empty')
+              [ -n "$api_slug" ] && slug=$api_slug
             fi
-            table="$table\n| $id | $name | https://www.curseforge.com/minecraft/mc-mods/$slug |"
+            if [ -n "$slug" ]; then
+              table="$table\n| $id | $name | https://www.curseforge.com/minecraft/mc-mods/$slug |"
+            else
+              table="$table\n| $id | $name | - |"
+            fi
           done <<< "$pairs"
 
-          # 4. Nothing to do if the PR body had no links (e.g. old-style PR).
-          if [ "$table" = '| projectID | Mod | CurseForge |\n| --- | --- | --- |' ]; then
-            echo "No mod links found in PR body; nothing to do."
+          # 4. Nothing to do if the PR body had no dependency IDs at all.
+          if [ "$table" = "$header" ]; then
+            echo "No mod IDs found in PR body; nothing to do."
             exit 0
           fi
 
