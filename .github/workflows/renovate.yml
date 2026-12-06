@@ -1,0 +1,45 @@
+name: Renovate (manual)
+
+# Run Renovate on demand, e.g. to check for mod updates right now instead
+# of waiting for the weekend schedule in renovate.json.
+#
+# Notes:
+# - The Mend-hosted Renovate app keeps running on its own schedule; this
+#   workflow uses a separate branch prefix ("renovate-manual/") so its PRs
+#   never clash with the app's PRs.
+# - Repository config (renovate.json) normally takes precedence over
+#   environment config, but `force` values are applied last, which lets
+#   this workflow bypass the weekend `schedule` for on-demand runs.
+# - `workflow_dispatch` only works once this file is on the default branch.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: renovate-manual
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    name: Check for updates now
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Renovate
+        env:
+          RENOVATE_TOKEN: ${{ github.token }}
+          RENOVATE_CONFIG: >-
+            {"force":{"schedule":["at any time"],"branchPrefix":"renovate-manual/"}}
+        run: |
+          docker run --rm \
+            -e LOG_LEVEL=info \
+            -e RENOVATE_TOKEN \
+            -e RENOVATE_PLATFORM=github \
+            -e RENOVATE_AUTODISCOVER=false \
+            -e RENOVATE_CONFIG \
+            renovate/renovate:slim \
+            ${{ github.repository }}
