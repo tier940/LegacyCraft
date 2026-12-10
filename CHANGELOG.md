@@ -1,3 +1,28 @@
+# 2.6.5
+## Move mods
+- Faster Ladder Climbing (1.12-0.1-146) -> Universal Tweaks (1.21.0)
+
+## New mods
+- Better Link Party Claim (0.19.0)
+- Better Link EMC Teams (1.0.0)
+
+## Update mods
+- GroovyScript (1.4.3 -> 1.5.0)
+- Had Enough Items (4.34.3 -> 4.38.1)
+- InfinityChest (1.0.1 -> 1.0.5)
+- JourneyMap (6.0.4 -> 6.0.12)
+- LegacyCraft Core (1.3.2 -> 1.3.3)
+- Chibi (5.33 -> 5.34)
+- Mouse Tweaks Unofficial (3.1.5 -> 3.2.1)
+- MixinBooter (10.7 -> 12.7)
+- StellarCore (1.6.0 -> 1.6.11)
+- StorageBox (1.0.1 -> 1.0.3)
+- The One Probe Community Edition (1.3.9-fix1 -> 1.4.1)
+- TopAllDependents (1.5 -> 1.7)
+- Universal Tweaks (1.20.1 -> 1.21.0)
+
+* * *
+
 # 2.6.4
 ## Modpack information
 - Fix server crash.
@@ -20,9 +45,6 @@
 * * *
 
 # 2.6.2
-# New mods
-- Better Link Party Claim (0.15.2)
-
 # Update mods
 - JourneyMap (5.7.1p3 -> 6.0.0-beta.2)
 - LegacyCraft Core (1.2.5 -> 1.3.0)
