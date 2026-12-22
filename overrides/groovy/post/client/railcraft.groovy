@@ -1,2 +1,3 @@
-// Railcraft JEI category cleanup
+// side: client
+
 mods.jei.category.hideCategory('railcraft.rock.crusher')

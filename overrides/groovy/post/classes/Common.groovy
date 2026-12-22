@@ -16,9 +16,12 @@ class Common {
     static List<ItemStack> itemsOf(String modid) {
         if (!Loader.isModLoaded(modid)) return []
 
-        return ForgeRegistries.ITEMS.valuesCollection
-            .findAll { regItem -> regItem.registryName?.namespace == modid }
-            .collect { regItem -> new ItemStack(regItem, 1, 0) }
+        // Use explicit getters: Groovy property access introspects every Item class, and on a
+        // dedicated server that can fail for item blocks whose tooltip code references client-only
+        // classes (e.g. bdlib's ItemBlockKeepData), aborting the whole script loader.
+        return ForgeRegistries.ITEMS.getKeys()
+            .findAll { key -> key.getNamespace() == modid }
+            .collect { key -> new ItemStack(ForgeRegistries.ITEMS.getValue(key), 1, 0) }
     }
 
 }

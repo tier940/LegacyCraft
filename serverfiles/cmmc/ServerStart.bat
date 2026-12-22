@@ -2,9 +2,11 @@
 
 call settings.bat
 
+if exist cache\groovy rmdir /s /q cache\groovy
+
 :start_server
 echo Starting LegacyCraft Server (Cleanroom for Java 25-26)...
-java -server -Xms%MIN_RAM% -Xmx%MAX_RAM% %JAVA_PARAMETERS% -jar %SERVER_JAR% nogui
+java -server -Xms%MIN_RAM% -Xmx%MAX_RAM% %JAVA_PARAMETERS% @libraries/com/cleanroommc/cleanroom/%CLEANROOM_VERSION%/unix_args.txt nogui %*
 pause
 exit /B
 

@@ -1,7 +1,6 @@
 // IC2 + VRGenerator recipe changes
 
 // Solar Panel (IC2 basic) - remove and hide; replaced by VRGenerator
-mods.jei.ingredient.removeAndHide(item('ic2:blockgenerator', 3))
 mods.minecraft.crafting.removeByOutput(item('vrgenerator:visibleraysolar'))
 
 // Solar Panel - Copper wire variant
@@ -38,11 +37,6 @@ mods.minecraft.crafting.shapedBuilder()
 // Solar Helmet
 mods.minecraft.crafting.removeByOutput(item('ic2:itemsolarhelmets'))
 mods.minecraft.crafting.removeByOutput(item('ic2:itemsolarhelmets', 1))
-
-// Compact Solar Panels - hide (replaced by VRGenerator lineup)
-mods.jei.ingredient.removeAndHide(item('ic2:blockcompactedgenerator'))
-mods.jei.ingredient.removeAndHide(item('ic2:blockcompactedgenerator', 1))
-mods.jei.ingredient.removeAndHide(item('ic2:blockcompactedgenerator', 2))
 
 // CE Permanent lite generator 512 EU/t
 mods.minecraft.crafting.shapedBuilder()

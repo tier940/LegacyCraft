@@ -1,14 +1,5 @@
 // ProjectE / Project EX / PEEX / EMC Baubles recipe changes
 
-// ── JEI Cleanup ──────────────────────────────────────────────────────────────
-
-// Akuto Engine Klein Stars
-mods.jei.ingredient.removeAndHide(item('akutoengine:kleinstarex'))
-mods.jei.ingredient.removeAndHide(item('akutoengine:kleinstarex', 1))
-
-// Project EX Final Star
-mods.jei.ingredient.removeAndHide(item('projectex:final_star'))
-
 // ── ProjectE ──────────────────────────────────────────────────────────────────
 
 // Watch of Flowing Time

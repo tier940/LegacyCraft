@@ -35,14 +35,6 @@ mods.minecraft.crafting.remove('buildcrafttransport:pipe_iron_power_colorless')
 mods.minecraft.crafting.remove('buildcrafttransport:pipe_gold_power_colorless')
 mods.minecraft.crafting.remove('buildcrafttransport:pipe_sandstone_power_colorless')
 mods.minecraft.crafting.remove('buildcrafttransport:pipe_diamond_power_colorless')
-mods.jei.ingredient.hide(item('buildcrafttransport:pipe_wood_power'))
-mods.jei.ingredient.hide(item('buildcrafttransport:pipe_cobble_power'))
-mods.jei.ingredient.hide(item('buildcrafttransport:pipe_stone_power'))
-mods.jei.ingredient.hide(item('buildcrafttransport:pipe_quartz_power'))
-mods.jei.ingredient.hide(item('buildcrafttransport:pipe_iron_power'))
-mods.jei.ingredient.hide(item('buildcrafttransport:pipe_gold_power'))
-mods.jei.ingredient.hide(item('buildcrafttransport:pipe_sandstone_power'))
-mods.jei.ingredient.hide(item('buildcrafttransport:pipe_diamond_power'))
 
 // Power Pipes
 mods.minecraft.crafting.shapelessBuilder()
@@ -86,9 +78,6 @@ mods.minecraft.crafting.shapelessBuilder()
     .register()
 
 // ── QuarryPlus (Assembly Table) ───────────────────────────────────────────────
-
-// WorkbenchPlus は未使用のため JEI から非表示
-mods.jei.category.hideCategory('quarryplus.workbenchplus')
 
 // Items
 AssemblyTable.register('marker_plus', 320000, item('quarryplus:markerplus'), [
@@ -235,8 +224,3 @@ AssemblyTable.register('enchant_mover', 320000, item('quarryplus:enchantmover'),
     AssemblyTable.ing(item('minecraft:anvil'), 2),
     AssemblyTable.ingOre('enderpearl',   2)
 ])
-
-// ── Akuto Engine ──────────────────────────────────────────────────────────────
-
-// Tank EX - hide from JEI
-mods.jei.ingredient.removeAndHide(item('akutoengine:tankex'))

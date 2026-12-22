@@ -48,6 +48,11 @@ jobs:
 
       - name: Set Modpack Version
         run: |
+          if [[ "${{ matrix.buildType }}" == "lwjgl3" ]]; then
+            VER="${{ env.JAVA_OPT }}"
+          else
+            VER="${{ env.JAVA8_CF }}"
+          fi
           sed -i "s/MODPACKVERSION/$VER/g" manifest.json instance.cfg
           BQVER=$(echo "${{ github.event.inputs.version }}" | tr -d '.')
           sed -i "s/BQVERSION/$BQVER/g" overrides/config/betterquesting/DefaultQuests/QuestSettings.json
