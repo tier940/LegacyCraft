@@ -8,7 +8,8 @@
 - Particle Culling (1.4.3) -> StellarCore (1.6.13)
 
 ## Update mods
-StellarCore (1.6.11 -> 1.6.13)
+- Better Link Party Claim (0.19.0 -> 0.20.0)
+- StellarCore (1.6.11 -> 1.6.13)
 
 * * *
 
