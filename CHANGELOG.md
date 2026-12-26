@@ -1,4 +1,11 @@
-# 2.6.5
+# v2.6.5.1
+## Modpack information
+- Fixed a bug where recipes were not recognized on the server.
+- If you encounter a client-side recipe loading error in this version, please delete the `./cache/groovy/` folder and restart.
+
+* * *
+
+# 2.6.5.0
 ## Move mods
 - Faster Ladder Climbing (1.12-0.1-146) -> Universal Tweaks (1.21.0)
 
