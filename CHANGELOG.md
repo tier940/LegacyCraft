@@ -3,6 +3,13 @@
 - Fixed a bug where recipes were not recognized on the server.
 - If you encounter a client-side recipe loading error in this version, please delete the `./cache/groovy/` folder and restart.
 
+## Move mods
+- TX Loader (1.5.1) -> GroovyScript (1.5.0)
+- Particle Culling (1.4.3) -> StellarCore (1.6.13)
+
+## Update mods
+StellarCore (1.6.11 -> 1.6.13)
+
 * * *
 
 # 2.6.5.0
