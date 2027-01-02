@@ -5,7 +5,14 @@
 ## Update mods
 - Better Link Party Claim (0.20.0 -> 0.22.0)
 - Better Link EMC Teams (1.0.0 -> 1.1.0)
+- GroovyScript (1.5.0 -> 1.6.0)
+- InfinityChest (1.0.5 -> 1.1.0)
+- JourneyMap (6.0.12 -> 6.0.13)
+- LegacyCraft Core (1.3.3 -> 1.4.0)
 - MixinBooter (12.7 -> 12.8)
+- StellarCore (1.6.13 -> 1.6.14)
+- StorageBox (1.0.3 -> 1.1.0)
+- The One Probe Community Edition (1.4.1 -> 1.4.3-fix1)
 
 * * *
 
