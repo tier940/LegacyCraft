@@ -1,3 +1,9 @@
+# v2.6.5.2
+## Update mods
+- MixinBooter (12.7 -> 12.8) 
+
+* * *
+
 # v2.6.5.1
 ## Modpack information
 - Fixed a bug where recipes were not recognized on the server.
