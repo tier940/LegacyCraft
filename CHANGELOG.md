@@ -1,6 +1,11 @@
 # v2.6.5.2
+## New mods
+- Better Link Party Essentials (0.2.0)
+
 ## Update mods
-- MixinBooter (12.7 -> 12.8) 
+- Better Link Party Claim (0.20.0 -> 0.22.0)
+- Better Link EMC Teams (1.0.0 -> 1.1.0)
+- MixinBooter (12.7 -> 12.8)
 
 * * *
 
