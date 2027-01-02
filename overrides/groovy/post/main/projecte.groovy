@@ -15,6 +15,9 @@ mods.minecraft.crafting.shapedBuilder()
 
 // ── Project EX ────────────────────────────────────────────────────────────────
 
+// Final Star
+mods.minecraft.crafting.removeByOutput(item('projectex:final_star'))
+
 // PEEX Collector → Project EX Collector conversions (mk4–mk10)
 mods.minecraft.crafting.shapelessBuilder()
     .output(item('projectex:collector', 3))
@@ -109,3 +112,9 @@ necklacePairs.each { pair ->
         ])
         .register()
 }
+
+// ── AkutoEngine ─────────────────────────────────────────────────────────────
+
+// Klein Star EX
+mods.minecraft.crafting.removeByOutput(item('akutoengine:kleinstarex'))
+mods.minecraft.crafting.removeByOutput(item('akutoengine:kleinstarex', 1))

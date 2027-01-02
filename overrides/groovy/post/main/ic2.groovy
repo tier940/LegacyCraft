@@ -1,6 +1,12 @@
 // IC2 + VRGenerator recipe changes
 
-// Solar Panel (IC2 basic) - remove and hide; replaced by VRGenerator
+// IC2 solar panels (basic, LV, MV, HV) - replaced by VRGenerator
+mods.minecraft.crafting.removeByOutput(item('ic2:blockgenerator', 3))
+mods.minecraft.crafting.removeByOutput(item('ic2:blockcompactedgenerator'))
+mods.minecraft.crafting.removeByOutput(item('ic2:blockcompactedgenerator', 1))
+mods.minecraft.crafting.removeByOutput(item('ic2:blockcompactedgenerator', 2))
+
+// VRGenerator default recipe - replaced below
 mods.minecraft.crafting.removeByOutput(item('vrgenerator:visibleraysolar'))
 
 // Solar Panel - Copper wire variant

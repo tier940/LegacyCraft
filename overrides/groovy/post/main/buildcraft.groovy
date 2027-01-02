@@ -224,3 +224,8 @@ AssemblyTable.register('enchant_mover', 320000, item('quarryplus:enchantmover'),
     AssemblyTable.ing(item('minecraft:anvil'), 2),
     AssemblyTable.ingOre('enderpearl',   2)
 ])
+
+// ── AkutoEngine ─────────────────────────────────────────────────────────────
+
+// Tank EX
+mods.minecraft.crafting.removeByOutput(item('akutoengine:tankex'))

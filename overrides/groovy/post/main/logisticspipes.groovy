@@ -1,5 +1,14 @@
 // LogisticsPipes recipe changes
 
+// ── Item Recipes ────────────────────────────────────────────────────────────
+
+// Guide Book, Chips, Logistics Programmer
+mods.minecraft.crafting.removeByOutput(item('logisticspipes:guide_book'))
+mods.minecraft.crafting.removeByOutput(item('logisticspipes:chip_basic_raw'))
+mods.minecraft.crafting.removeByOutput(item('logisticspipes:chip_advanced_raw'))
+mods.minecraft.crafting.removeByOutput(item('logisticspipes:chip_fpga_raw'))
+mods.minecraft.crafting.removeByOutput(item('logisticspipes:logistics_programmer'))
+
 // ── Module Recipes ────────────────────────────────────────────────────────────
 
 // Pipe Controller
@@ -1341,6 +1350,11 @@ mods.minecraft.crafting.shapedBuilder()
     .register()
 
 // ── Block Recipes ─────────────────────────────────────────────────────────────
+
+// Frame, Power Junction, Program Compiler
+mods.minecraft.crafting.removeByOutput(item('logisticspipes:frame'))
+mods.minecraft.crafting.removeByOutput(item('logisticspipes:power_junction'))
+mods.minecraft.crafting.removeByOutput(item('logisticspipes:program_compiler'))
 
 // Logistics Crafting Table
 mods.minecraft.crafting.shapedBuilder()
